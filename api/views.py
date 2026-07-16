@@ -1,8 +1,8 @@
 from django.shortcuts import render
-from .models import Product
+from .models import Student
 from rest_framework import viewsets
-from .serializers import ProductSerializer
+from .serializers import StudentSerializers
 
-class ProductViewSet(viewsets.ModelViewSet):
-    queryset=Product.objects.all()
-    serializer_class=ProductSerializer
+class StudentModelViewSet(viewsets.ModelViewSet):
+    queryset=Student.objects.all()
+    serializer_class=StudentSerializers

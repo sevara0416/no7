@@ -1,7 +1,12 @@
-from django.urls import path
-from .views import ProductViewSet
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from .views import StudentModelViewSet
+
+router = DefaultRouter()
+
+router.register("students", StudentModelViewSet)
 
 urlpatterns=[
-    path("",ProductViewSet.as_view({"post":"create"}))
+    path("", include(router.urls)),
 ]
 
