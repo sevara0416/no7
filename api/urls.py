@@ -1,12 +1,10 @@
-from django.urls import path, include
-from rest_framework.routers import DefaultRouter
-from .views import StudentModelViewSet
-
-router = DefaultRouter()
-
-router.register("students", StudentModelViewSet)
+from django.urls import path
+from .views import StudentListView, students_create,StudentDetailView,student_update,student_delete
 
 urlpatterns=[
-    path("", include(router.urls)),
+    path("students/", StudentListView),
+    path("students/create/", students_create),
+    path("students/<int:pk>/", StudentDetailView),
+    path("students/update/<int:pk>/", student_update),
+    path("students/delete/<int:pk>/", student_delete),
 ]
-
